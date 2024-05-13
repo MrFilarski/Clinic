@@ -1,0 +1,38 @@
+﻿@page "/login"
+@using WebApplication.Models
+
+<h3>Login</h3>
+
+<EditForm FormName="Login" Model="@loginModel" OnValidSubmit="LoginUser">
+    <DataAnnotationsValidator/>
+
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <InputText id="email" @bind-Value="loginModel.Email" class="form-control"/>
+        <ValidationMessage For="@(() => loginModel.Email)"/>
+    </div>
+
+    <div class="form-group">
+        <label for="phoneNumber">Phone Number:</label>
+        <InputText id="phoneNumber" @bind-Value="loginModel.PhoneNumber" class="form-control"/>
+        <ValidationMessage For="@(() => loginModel.PhoneNumber)"/>
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </div>
+</EditForm>
+
+@code {
+    private Contact loginModel = new();
+
+    private async Task LoginUser()
+    {
+        var userExists = await CheckUserInDatabase(loginModel);
+        Console.WriteLine(userExists ? "Użytkownik zalogowany!" : "Nieprawidłowe dane logowania.");
+    }
+    
+    private static Task<bool> CheckUserInDatabase(Contact user) =>
+        Task.FromResult(user is { Email: "test@example.com", PhoneNumber: "123456789" });
+
+}

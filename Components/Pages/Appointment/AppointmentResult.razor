@@ -1,0 +1,35 @@
+﻿@page "/AppointmentResult"
+@using WebApplication.Models
+
+<h1>Podsumowanie wizyty</h1>
+
+
+<div>
+    <h2>Szczegóły wizyty:</h2>
+    <p>
+        <strong>Data:</strong> @BookedAppointment.Date
+    </p>
+    <p>
+        <strong>Godzina:</strong> @BookedAppointment.Time.ToString("HH:mm")
+    </p>
+    <p>
+        <strong>Pokój:</strong> @BookedAppointment.Room
+    </p>
+</div>
+
+@code {
+    [Parameter] public required Appointment BookedAppointment { get; set; }
+
+    protected override void OnInitialized()
+    {
+     
+        BookedAppointment = new Appointment
+        {
+            Id = 1,
+            Date = new DateOnly(2024, 1, 30), 
+            Time = new DateTime(2024, 1, 30, 10, 0, 0),
+            Room = "Pokój 101"
+        };
+    }
+
+}
