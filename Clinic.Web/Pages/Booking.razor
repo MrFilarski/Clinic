@@ -1,0 +1,377 @@
+@page "/booking"
+@page "/umow-wizyte"
+
+<PageTitle>Umów wizytę - NFZ Clinic</PageTitle>
+
+<div class="booking-page">
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="page-hero">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="page-title" data-i18n="booking-title">
+                        <i class="fas fa-calendar-plus text-primary me-3"></i>
+                        Umów wizytę online
+                    </h1>
+                    <p class="page-subtitle">
+                        Zarezerwuj termin wizyty w kilka prostych kliknięć. 
+                        Dostępne terminy w ciągu 24-48 godzin.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <i class="fas fa-user-md text-primary" style="font-size: 8rem; opacity: 0.1;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form-section">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="booking-form-card">
+                        <div class="card-header">
+                            <h3 data-i18n="booking-form-title"><i class="fas fa-clipboard-list me-2"></i>Formularz rezerwacji</h3>
+                        </div>
+                        <div class="card-body">
+                            <form class="booking-form">
+                                <!-- Personal Data -->
+                                <div class="form-section">
+                                    <h4 class="section-title" data-i18n="booking-personal-title">
+                                        <i class="fas fa-user me-2"></i>Dane osobowe
+                                    </h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="firstName">Imię *</label>
+                                                <input type="text" class="form-control" id="firstName" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="lastName">Nazwisko *</label>
+                                                <input type="text" class="form-control" id="lastName" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="phone">Telefon *</label>
+                                                <input type="tel" class="form-control" id="phone" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="email">E-mail *</label>
+                                                <input type="email" class="form-control" id="email" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="pesel">PESEL *</label>
+                                                <input type="text" class="form-control" id="pesel" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="birthDate">Data urodzenia *</label>
+                                                <input type="date" class="form-control" id="birthDate" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Appointment Details -->
+                                <div class="form-section">
+                                    <h4 class="section-title" data-i18n="booking-details-title">
+                                        <i class="fas fa-stethoscope me-2"></i>Szczegóły wizyty
+                                    </h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="specialty">Specjalizacja *</label>
+                                                <select class="form-control" id="specialty" required>
+                                                    <option value="">Wybierz specjalizację</option>
+                                                    <option value="family">Medycyna rodzinna</option>
+                                                    <option value="cardiology">Kardiologia</option>
+                                                    <option value="dermatology">Dermatologia</option>
+                                                    <option value="neurology">Neurologia</option>
+                                                    <option value="orthopedics">Ortopedia</option>
+                                                    <option value="pediatrics">Pediatria</option>
+                                                    <option value="gynecology">Ginekologia</option>
+                                                    <option value="urology">Urologia</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="doctor">Lekarz</label>
+                                                <select class="form-control" id="doctor">
+                                                    <option value="">Pierwszy dostępny</option>
+                                                    <option value="kowalski">Dr Jan Kowalski</option>
+                                                    <option value="nowak">Dr Anna Nowak</option>
+                                                    <option value="wisniewski">Dr Piotr Wiśniewski</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="appointmentDate">Preferowana data *</label>
+                                                <input type="date" class="form-control" id="appointmentDate" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="appointmentTime">Preferowana godzina</label>
+                                                <select class="form-control" id="appointmentTime">
+                                                    <option value="">Pierwsza dostępna</option>
+                                                    <option value="08:00">08:00</option>
+                                                    <option value="09:00">09:00</option>
+                                                    <option value="10:00">10:00</option>
+                                                    <option value="11:00">11:00</option>
+                                                    <option value="12:00">12:00</option>
+                                                    <option value="13:00">13:00</option>
+                                                    <option value="14:00">14:00</option>
+                                                    <option value="15:00">15:00</option>
+                                                    <option value="16:00">16:00</option>
+                                                    <option value="17:00">17:00</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="reason">Powód wizyty</label>
+                                        <textarea class="form-control" id="reason" rows="3" placeholder="Krótki opis dolegliwości lub celu wizyty"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Submit -->
+                                <div class="form-section">
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="terms" required>
+                                        <label class="form-check-label" for="terms">
+                                            Akceptuję <a href="/privacy">regulamin</a> i <a href="/privacy">politykę prywatności</a> *
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="marketing">
+                                        <label class="form-check-label" for="marketing">
+                                            Wyrażam zgodę na otrzymywanie informacji marketingowych
+                                        </label>
+                                    </div>
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary btn-lg" data-i18n="booking-submit">
+                                            <i class="fas fa-calendar-check me-2"></i>
+                                            Zarezerwuj wizytę
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-section">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5 data-i18n="booking-phone-title">Telefoniczna rejestracja</h5>
+                        <p>+48 123 456 789</p>
+                        <small>Pon-Pt: 8:00-18:00</small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h5 data-i18n="booking-onsite-title">Rejestracja na miejscu</h5>
+                        <p>ul. Medyczna 1</p>
+                        <small>Pon-Pt: 7:30-19:00</small>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5 data-i18n="booking-email-title">Rejestracja e-mail</h5>
+                        <p>rejestracja@clinic.pl</p>
+                        <small>Odpowiedź w 24h</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .booking-page {
+        padding: 2rem 0;
+    }
+
+    .page-hero {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 3rem 2rem;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--medium-gray);
+        line-height: 1.6;
+    }
+
+    .booking-form-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 3rem;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .card-header h3 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .form-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+
+    .section-title {
+        color: var(--primary-color);
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--accent-color);
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+    }
+
+    .contact-section {
+        margin-top: 3rem;
+    }
+
+    .contact-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        height: 100%;
+        transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .contact-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1rem;
+        color: white;
+        font-size: 2rem;
+    }
+
+    .contact-card h5 {
+        color: var(--text-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-card p {
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .contact-card small {
+        color: var(--medium-gray);
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .page-title {
+            font-size: 2rem;
+        }
+        
+        .page-hero {
+            padding: 2rem 1rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+    }
+</style>

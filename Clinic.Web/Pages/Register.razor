@@ -1,0 +1,479 @@
+@page "/register"
+@using Clinic.Web.Services
+@inject AuthService AuthService
+@inject IJSRuntime JSRuntime
+@inject NavigationManager Navigation
+
+<PageTitle>Rejestracja - NFZ Clinic</PageTitle>
+
+<div class="register-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-sm-10">
+                <div class="register-card">
+                    <!-- Header -->
+                    <div class="register-header">
+                        <div class="nfz-logo-register">
+                            <div class="nfz-circle">
+                                <div class="nfz-cross">
+                                    <div class="cross-vertical"></div>
+                                    <div class="cross-horizontal"></div>
+                                </div>
+                            </div>
+                            <span class="nfz-text">NFZ</span>
+                        </div>
+                        <h2>Rejestracja w systemie</h2>
+                        <p class="text-muted">Utwórz konto w systemie NFZ Clinic</p>
+                    </div>
+
+                    <!-- Register Form -->
+                    <EditForm Model="registerModel" OnValidSubmit="HandleRegister" class="register-form">
+                        <DataAnnotationsValidator />
+
+                        @if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                @errorMessage
+                                @if (errorDetails.Any())
+                                {
+                                    <ul class="mt-2 mb-0">
+                                        @foreach (var error in errorDetails)
+                                        {
+                                            <li>@error</li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(successMessage))
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>
+                                @successMessage
+                            </div>
+                        }
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="firstName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Imię
+                                    </label>
+                                    <InputText @bind-Value="registerModel.FirstName" 
+                                             class="form-control" 
+                                             id="firstName" 
+                                             placeholder="Wprowadź imię" />
+                                    <ValidationMessage For="@(() => registerModel.FirstName)" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="lastName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Nazwisko
+                                    </label>
+                                    <InputText @bind-Value="registerModel.LastName" 
+                                             class="form-control" 
+                                             id="lastName" 
+                                             placeholder="Wprowadź nazwisko" />
+                                    <ValidationMessage For="@(() => registerModel.LastName)" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Adres email
+                            </label>
+                            <InputText @bind-Value="registerModel.Email" 
+                                     class="form-control" 
+                                     id="email" 
+                                     placeholder="Wprowadź adres email" 
+                                     autocomplete="email" />
+                            <ValidationMessage For="@(() => registerModel.Email)" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="password" class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Hasło
+                                    </label>
+                                    <div class="password-input-group">
+                                        <InputText @bind-Value="registerModel.Password" 
+                                                 type="@(showPassword ? "text" : "password")"
+                                                 class="form-control" 
+                                                 id="password" 
+                                                 placeholder="Wprowadź hasło" />
+                                        <button type="button" 
+                                                class="password-toggle" 
+                                                @onclick="TogglePasswordVisibility"
+                                                tabindex="-1">
+                                            <i class="fas @(showPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                                        </button>
+                                    </div>
+                                    <ValidationMessage For="@(() => registerModel.Password)" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="confirmPassword" class="form-label">
+                                        <i class="fas fa-lock me-2"></i>Potwierdź hasło
+                                    </label>
+                                    <InputText @bind-Value="registerModel.ConfirmPassword" 
+                                             type="password"
+                                             class="form-control" 
+                                             id="confirmPassword" 
+                                             placeholder="Potwierdź hasło" />
+                                    <ValidationMessage For="@(() => registerModel.ConfirmPassword)" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="dateOfBirth" class="form-label">
+                                        <i class="fas fa-calendar me-2"></i>Data urodzenia
+                                    </label>
+                                    <InputDate @bind-Value="registerModel.DateOfBirth" 
+                                             class="form-control" 
+                                             id="dateOfBirth" />
+                                    <ValidationMessage For="@(() => registerModel.DateOfBirth)" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="pesel" class="form-label">
+                                        <i class="fas fa-id-card me-2"></i>PESEL (opcjonalnie)
+                                    </label>
+                                    <InputText @bind-Value="registerModel.PESEL" 
+                                             class="form-control" 
+                                             id="pesel" 
+                                             placeholder="Wprowadź numer PESEL" 
+                                             maxlength="11" />
+                                    <ValidationMessage For="@(() => registerModel.PESEL)" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber" class="form-label">
+                                <i class="fas fa-phone me-2"></i>Numer telefonu (opcjonalnie)
+                            </label>
+                            <InputText @bind-Value="registerModel.PhoneNumber" 
+                                     class="form-control" 
+                                     id="phoneNumber" 
+                                     placeholder="Wprowadź numer telefonu" />
+                            <ValidationMessage For="@(() => registerModel.PhoneNumber)" />
+                        </div>
+
+                        <button type="submit" 
+                                class="btn btn-primary btn-register" 
+                                disabled="@isLoading">
+                            @if (isLoading)
+                            {
+                                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                <span>Rejestrowanie...</span>
+                            }
+                            else
+                            {
+                                <i class="fas fa-user-plus me-2"></i>
+                                <span>Zarejestruj się</span>
+                            }
+                        </button>
+                    </EditForm>
+
+                    <!-- Footer Links -->
+                    <div class="register-footer">
+                        <div class="text-center">
+                            <p class="mb-2">Masz już konto?</p>
+                            <a href="/login" class="btn btn-outline-primary">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                Zaloguj się
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private RegisterModel registerModel = new();
+    private bool isLoading = false;
+    private bool showPassword = false;
+    private string errorMessage = "";
+    private string successMessage = "";
+    private List<string> errorDetails = new();
+
+    protected override void OnInitialized()
+    {
+        // Ustaw domyślną datę urodzenia na 18 lat temu
+        registerModel.DateOfBirth = DateTime.Now.AddYears(-18);
+    }
+
+    private async Task HandleRegister()
+    {
+        isLoading = true;
+        errorMessage = "";
+        successMessage = "";
+        errorDetails.Clear();
+
+        try
+        {
+            var request = new RegisterRequest
+            {
+                FirstName = registerModel.FirstName,
+                LastName = registerModel.LastName,
+                Email = registerModel.Email,
+                Password = registerModel.Password,
+                ConfirmPassword = registerModel.ConfirmPassword,
+                DateOfBirth = registerModel.DateOfBirth,
+                PESEL = registerModel.PESEL,
+                PhoneNumber = registerModel.PhoneNumber
+            };
+
+            var result = await AuthService.RegisterAsync(request);
+
+            if (result.Success)
+            {
+                successMessage = result.Message + " Możesz się teraz zalogować.";
+                
+                // Wyczyść formularz
+                registerModel = new RegisterModel();
+                registerModel.DateOfBirth = DateTime.Now.AddYears(-18);
+                
+                // Przekieruj do logowania po 2 sekundach
+                await Task.Delay(2000);
+                Navigation.NavigateTo("/login");
+            }
+            else
+            {
+                errorMessage = result.Message;
+                errorDetails = result.Errors;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Wystąpił nieoczekiwany błąd podczas rejestracji.";
+            errorDetails = new List<string> { ex.Message };
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        showPassword = !showPassword;
+    }
+
+    public class RegisterModel
+    {
+        [Required(ErrorMessage = "Imię jest wymagane")]
+        [StringLength(100, ErrorMessage = "Imię nie może być dłuższe niż 100 znaków")]
+        public string FirstName { get; set; } = "";
+
+        [Required(ErrorMessage = "Nazwisko jest wymagane")]
+        [StringLength(100, ErrorMessage = "Nazwisko nie może być dłuższe niż 100 znaków")]
+        public string LastName { get; set; } = "";
+
+        [Required(ErrorMessage = "Email jest wymagany")]
+        [EmailAddress(ErrorMessage = "Nieprawidłowy format email")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Hasło jest wymagane")]
+        [StringLength(100, MinimumLength = 6, ErrorMessage = "Hasło musi mieć minimum 6 znaków")]
+        public string Password { get; set; } = "";
+
+        [Required(ErrorMessage = "Potwierdzenie hasła jest wymagane")]
+        [Compare("Password", ErrorMessage = "Hasła nie są identyczne")]
+        public string ConfirmPassword { get; set; } = "";
+
+        [Required(ErrorMessage = "Data urodzenia jest wymagana")]
+        public DateTime DateOfBirth { get; set; }
+
+        [StringLength(11, MinimumLength = 11, ErrorMessage = "PESEL musi mieć 11 cyfr")]
+        [RegularExpression(@"^\d{11}$", ErrorMessage = "PESEL może zawierać tylko cyfry")]
+        public string? PESEL { get; set; }
+
+        [Phone(ErrorMessage = "Nieprawidłowy format numeru telefonu")]
+        public string? PhoneNumber { get; set; }
+    }
+}
+
+<style>
+.register-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.register-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 3rem;
+    backdrop-filter: blur(10px);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.nfz-logo-register {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.nfz-logo-register .nfz-circle {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.nfz-logo-register .nfz-cross .cross-vertical,
+.nfz-logo-register .nfz-cross .cross-horizontal {
+    background: white;
+    position: absolute;
+}
+
+.nfz-logo-register .nfz-cross .cross-vertical {
+    width: 3px;
+    height: 20px;
+}
+
+.nfz-logo-register .nfz-cross .cross-horizontal {
+    width: 20px;
+    height: 3px;
+}
+
+.nfz-logo-register .nfz-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.register-header h2 {
+    color: #1f2937;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.register-form {
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.password-input-group {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+}
+
+.password-toggle:hover {
+    color: #374151;
+}
+
+.btn-register {
+    width: 100%;
+    padding: 0.875rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-register:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+}
+
+.btn-register:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.register-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-outline-primary {
+    border: 2px solid #3b82f6;
+    color: #3b82f6;
+    border-radius: 12px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    margin-bottom: 1.5rem;
+}
+
+.validation-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+</style>

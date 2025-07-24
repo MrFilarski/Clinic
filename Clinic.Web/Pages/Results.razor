@@ -1,0 +1,586 @@
+@page "/results"
+@page "/wyniki-badan"
+
+<PageTitle>Wyniki badań - NFZ Clinic</PageTitle>
+
+<div class="results-page">
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="page-hero">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="page-title" data-i18n="results-title">
+                        <i class="fas fa-file-medical text-primary me-3"></i>
+                        Wyniki badań online
+                    </h1>
+                    <p class="page-subtitle">
+                        Sprawdź swoje wyniki badań laboratoryjnych i obrazowych. 
+                        Bezpieczny dostęp 24/7 z dowolnego miejsca.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <i class="fas fa-chart-line text-primary" style="font-size: 8rem; opacity: 0.1;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div class="results-login-section">
+            <div class="row">
+                <div class="col-lg-6 mx-auto">
+                    <div class="login-card">
+                        <div class="card-header fade-in slide-up" style="animation-delay:0.1s">
+                            <h3 data-i18n="results-access"><i class="fas fa-lock me-2"></i>Dostęp do wyników</h3>
+                            <p class="mb-0">Zaloguj się, aby sprawdzić swoje wyniki badań</p>
+                        </div>
+                        <div class="card-body fade-in slide-up" style="animation-delay:0.2s">
+                            <form class="results-login-form">
+                                <div class="form-group">
+                                    <label for="peselLogin">PESEL *</label>
+                                    <input type="text" class="form-control" id="peselLogin" placeholder="Wprowadź swój PESEL" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="passwordLogin">Hasło *</label>
+                                    <input type="password" class="form-control" id="passwordLogin" placeholder="Wprowadź hasło" required>
+                                    <small class="form-text text-muted">
+                                        Hasło otrzymałeś/aś podczas rejestracji lub od recepcji
+                                    </small>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg" data-i18n="results-login">
+                                        <i class="fas fa-sign-in-alt me-2"></i>
+                                        Zaloguj się
+                                    </button>
+                                </div>
+                                <div class="text-center mt-3">
+                                    <a href="#" class="text-muted">Nie pamiętasz hasła?</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Results (Demo) -->
+        <div class="demo-results" style="display: none;" id="demoResults">
+            <div class="row">
+                <div class="col-12">
+                    <div class="results-header">
+                        <h2 data-i18n="results-patient"><i class="fas fa-user-circle me-2"></i>Jan Kowalski</h2>
+                        <p class="text-muted">PESEL: 85010112345 | Data urodzenia: 01.01.1985</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Recent Results -->
+                <div class="col-lg-8">
+                    <div class="results-section">
+                        <h3 data-i18n="results-latest"><i class="fas fa-flask me-2"></i>Najnowsze wyniki</h3>
+                        
+                        <div class="result-item">
+                            <div class="result-header">
+                                <h4 data-i18n="results-morphology">Morfologia krwi pełna</h4>
+                                <span class="result-date">15.07.2025</span>
+                            </div>
+                            <div class="result-content">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.3s">
+                                            <span class="parameter-name">Hemoglobina (HGB)</span>
+                                            <span class="parameter-value normal">14.2 g/dl</span>
+                                            <span class="parameter-range">Norma: 14-18 g/dl</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.4s">
+                                            <span class="parameter-name">Hematokryt (HCT)</span>
+                                            <span class="parameter-value normal">42.1%</span>
+                                            <span class="parameter-range">Norma: 40-50%</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.5s">
+                                            <span class="parameter-name">Leukocyty (WBC)</span>
+                                            <span class="parameter-value normal">6.8 tys/μl</span>
+                                            <span class="parameter-range">Norma: 4-10 tys/μl</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.6s">
+                                            <span class="parameter-name">Trombocyty (PLT)</span>
+                                            <span class="parameter-value normal">285 tys/μl</span>
+                                            <span class="parameter-range">Norma: 150-450 tys/μl</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.7s">
+                                            <span class="parameter-name">Erytrocyty (RBC)</span>
+                                            <span class="parameter-value normal">4.7 mln/μl</span>
+                                            <span class="parameter-range">Norma: 4.5-5.5 mln/μl</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.8s">
+                                            <span class="parameter-name">OB</span>
+                                            <span class="parameter-value high">25 mm/h</span>
+                                            <span class="parameter-range">Norma: &lt;20 mm/h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="result-actions">
+                                    <button class="btn btn-outline-primary btn-sm" data-i18n="results-show-details">
+                                        <i class="fas fa-download me-1"></i>Pobierz PDF
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" data-i18n="results-hide-details">
+                                        <i class="fas fa-print me-1"></i>Drukuj
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="result-item">
+                            <div class="result-header">
+                                <h4 data-i18n="results-biochem">Badania biochemiczne</h4>
+                                <span class="result-date">10.07.2025</span>
+                            </div>
+                            <div class="result-content">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:0.9s">
+                                            <span class="parameter-name">Glukoza</span>
+                                            <span class="parameter-value normal">89 mg/dl</span>
+                                            <span class="parameter-range">Norma: 70-100 mg/dl</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:1.0s">
+                                            <span class="parameter-name">Cholesterol całkowity</span>
+                                            <span class="parameter-value high">215 mg/dl</span>
+                                            <span class="parameter-range">Norma: &lt;200 mg/dl</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:1.1s">
+                                            <span class="parameter-name">HDL</span>
+                                            <span class="parameter-value normal">55 mg/dl</span>
+                                            <span class="parameter-range">Norma: &gt;40 mg/dl</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:1.2s">
+                                            <span class="parameter-name">LDL</span>
+                                            <span class="parameter-value high">140 mg/dl</span>
+                                            <span class="parameter-range">Norma: &lt;115 mg/dl</span>
+                                        </div>
+                                        <div class="result-parameter fade-in slide-up" style="animation-delay:1.3s">
+                                            <span class="parameter-name">Triglicerydy</span>
+                                            <span class="parameter-value normal">98 mg/dl</span>
+                                            <span class="parameter-range">Norma: &lt;150 mg/dl</span>
+                                        </div>
+                                        <div class="result-parameter">
+                                            <span class="parameter-name">Kreatynina</span>
+                                            <span class="parameter-value normal">1.0 mg/dl</span>
+                                            <span class="parameter-range">Norma: 0.7-1.3 mg/dl</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="result-actions">
+                                    <button class="btn btn-outline-primary btn-sm" data-i18n="results-show-details">
+                                        <i class="fas fa-download me-1"></i>Pobierz PDF
+                                    </button>
+                                    <button class="btn btn-outline-secondary btn-sm" data-i18n="results-hide-details">
+                                        <i class="fas fa-print me-1"></i>Drukuj
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="results-sidebar">
+                        <div class="sidebar-section">
+                            <h4 data-i18n="results-history"><i class="fas fa-calendar-alt me-2"></i>Historia badań</h4>
+                            <ul class="history-list">
+                                <li><a href="#"><span class="date">15.07.2025</span> Morfologia krwi pełna</a></li>
+                                <li><a href="#"><span class="date">10.07.2025</span> Badania biochemiczne</a></li>
+                                <li><a href="#"><span class="date">05.06.2025</span> Badanie moczu</a></li>
+                                <li><a href="#"><span class="date">20.05.2025</span> RTG klatki piersiowej</a></li>
+                                <li><a href="#"><span class="date">15.04.2025</span> EKG spoczynkowe</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h4 data-i18n="results-info"><i class="fas fa-info-circle me-2"></i>Informacje</h4>
+                            <div class="info-box">
+                                <p><strong>Uwaga:</strong> Wyniki badań należy interpretować razem z lekarzem prowadzącym.</p>
+                                <p>W przypadku nieprawidłowych wyników, skontaktuj się z lekarzem.</p>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-section">
+                            <h4 data-i18n="results-contact"><i class="fas fa-phone me-2"></i>Kontakt</h4>
+                            <div class="contact-info">
+                                <p><strong>Laboratorium:</strong><br>+48 123 456 788</p>
+                                <p><strong>Rejestracja:</strong><br>+48 123 456 789</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Access -->
+        <div class="access-info">
+            <div class="row">
+                <div class="col-12">
+                    <h2 class="text-center mb-4" data-i18n="results-how">Jak uzyskać dostęp do wyników?</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="access-step">
+                        <div class="step-number">1</div>
+                        <h4 data-i18n="results-step-register">Zarejestruj się</h4>
+                        <p>Podczas pierwszej wizyty otrzymasz dane do logowania lub zarejestruj się online.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="access-step">
+                        <div class="step-number">2</div>
+                        <h4 data-i18n="results-step-test">Wykonaj badania</h4>
+                        <p>Po wykonaniu badań, wyniki będą dostępne online w ciągu 24-48 godzin.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="access-step">
+                        <div class="step-number">3</div>
+                        <h4 data-i18n="results-step-check">Sprawdź wyniki</h4>
+                        <p>Zaloguj się używając PESEL i hasła, aby sprawdzić swoje wyniki badań.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Demo login - just for demonstration
+    document.querySelector('.results-login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const pesel = document.getElementById('peselLogin').value;
+        const password = document.getElementById('passwordLogin').value;
+        
+        if (pesel && password) {
+            document.querySelector('.results-login-section').style.display = 'none';
+            document.getElementById('demoResults').style.display = 'block';
+        }
+    });
+</script>
+
+<style>
+    .results-page {
+        padding: 2rem 0;
+    }
+
+    .page-hero {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 3rem 2rem;
+        border-radius: 15px;
+        margin-bottom: 3rem;
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1rem;
+    }
+
+    .page-subtitle {
+        font-size: 1.2rem;
+        color: var(--medium-gray);
+        line-height: 1.6;
+    }
+
+    .login-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+        margin-bottom: 3rem;
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .card-header h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--text-color);
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 0.2rem rgba(0, 102, 204, 0.25);
+    }
+
+    .results-header {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .results-header h2 {
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+    }
+
+    .results-section {
+        margin-bottom: 2rem;
+    }
+
+    .results-section h3 {
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+    }
+
+    .result-item {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        overflow: hidden;
+    }
+
+    .result-header {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .result-header h4 {
+        margin: 0;
+        color: var(--text-color);
+        font-weight: 600;
+    }
+
+    .result-date {
+        color: var(--medium-gray);
+        font-weight: 500;
+    }
+
+    .result-content {
+        padding: 2rem;
+    }
+
+    .result-parameter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f8f9fa;
+    }
+
+    .result-parameter:last-child {
+        border-bottom: none;
+    }
+
+    .parameter-name {
+        font-weight: 600;
+        color: var(--text-color);
+        flex: 1;
+    }
+
+    .parameter-value {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin: 0 1rem;
+    }
+
+    .parameter-value.normal {
+        color: var(--accent-color);
+    }
+
+    .parameter-value.high {
+        color: #dc3545;
+    }
+
+    .parameter-value.low {
+        color: #ffc107;
+    }
+
+    .parameter-range {
+        font-size: 0.9rem;
+        color: var(--medium-gray);
+        min-width: 120px;
+        text-align: right;
+    }
+
+    .result-actions {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #f8f9fa;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .results-sidebar {
+        position: sticky;
+        top: 2rem;
+    }
+
+    .sidebar-section {
+        background: white;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .sidebar-section h4 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .history-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .history-list li {
+        margin-bottom: 0.75rem;
+    }
+
+    .history-list a {
+        text-decoration: none;
+        color: var(--text-color);
+        display: block;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .history-list a:hover {
+        background: var(--light-gray);
+        color: var(--primary-color);
+    }
+
+    .history-list .date {
+        color: var(--medium-gray);
+        font-size: 0.9rem;
+        display: block;
+    }
+
+    .info-box {
+        background: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 8px;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .contact-info p {
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .access-info {
+        margin-top: 4rem;
+        padding: 3rem 0;
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        border-radius: 15px;
+    }
+
+    .access-step {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+
+    .step-number {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0 auto 1rem;
+    }
+
+    .access-step h4 {
+        color: var(--text-color);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .access-step p {
+        color: var(--medium-gray);
+        line-height: 1.6;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .page-title {
+            font-size: 2rem;
+        }
+        
+        .page-hero {
+            padding: 2rem 1rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .result-content {
+            padding: 1.5rem;
+        }
+        
+        .result-parameter {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .parameter-value {
+            margin: 0.25rem 0;
+        }
+        
+        .parameter-range {
+            text-align: left;
+            min-width: auto;
+        }
+    }
+</style>

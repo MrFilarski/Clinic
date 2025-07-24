@@ -19,13 +19,13 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Models\MedicalExam.cs">
+      <Compile Update="Backend\Models\MedicalExam.cs">
         <DependentUpon>HealthCard.cs</DependentUpon>
       </Compile>
-      <Compile Update="Models\Doctor.cs">
+      <Compile Update="Backend\Models\Doctor.cs">
         <DependentUpon>MedicalStaff.cs</DependentUpon>
       </Compile>
-      <Compile Update="Models\Nurse.cs">
+      <Compile Update="Backend\Models\Nurse.cs">
         <DependentUpon>MedicalStaff.cs</DependentUpon>
       </Compile>
     </ItemGroup>

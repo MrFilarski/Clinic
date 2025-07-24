@@ -1,0 +1,59 @@
+﻿<div class="main-menu-wrapper">
+    <button class="menu-toggle" type="button" onclick="toggleMenu()">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="sr-only">Menu</span>
+    </button>
+    
+    <ul class="main-menu" id="mainMenu">
+        <li class="menu-item">
+            <NavLink href="" Match="NavLinkMatch.All">
+                <span data-i18n="menu-patient">Dla Pacjenta</span>
+            </NavLink>
+        </li>
+        <li class="menu-item">
+            <NavLink href="/services">
+                <span data-i18n="menu-services">Usługi Medyczne</span>
+            </NavLink>
+        </li>
+        <li class="menu-item">
+            <NavLink href="/doctors">
+                <span data-i18n="menu-doctors">Kadra Medyczna</span>
+            </NavLink>
+        </li>
+        <li class="menu-item">
+            <NavLink href="/appointments">
+                <span data-i18n="menu-appointments">Wizyty i Terminy</span>
+            </NavLink>
+        </li>
+        <li class="menu-item">
+            <NavLink href="/about">
+                <span data-i18n="menu-about">O Klinice</span>
+            </NavLink>
+        </li>
+        <li class="menu-item">
+            <NavLink href="/contact">
+                <span data-i18n="menu-contact">Kontakt</span>
+            </NavLink>
+        </li>
+    </ul>
+</div>
+
+<script>
+    function toggleMenu() {
+        const menu = document.getElementById('mainMenu');
+        menu.classList.toggle('show');
+    }
+</script>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}

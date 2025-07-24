@@ -1,58 +1,16 @@
-﻿@page "/AppointmentBooking"
-@using WebApplication.Models
-@using System.Linq
-@using Clinic.Services
-@inject DoctorService DoctorService
+@page "/AppointmentBooking"
+
 <h1>Zarezerwuj Wizytę</h1>
 
-
-@if (!DoctorList.Any())
-{
-    <p>Brak dostępnych lekarzy.</p>
-}
-else
-{
-    <h3>Wybierz Lekarza:</h3>
-    <select @onchange="InitSelectedDoctor">
-        <option value="">Wybierz lekarza</option>
-        @foreach (var doctor in DoctorList)
-        {
-            <option value="@doctor.Id">@doctor.Name @doctor.SurName</option>
-        }
-    </select>
-
-    if (SelectedDoctor != null)
-    {
-        <h3>Dostępność Lekarza:</h3>
-        if (SelectedDoctor.Availabilities.Any())
-        {
-            <ul>
-                @foreach (var availability in SelectedDoctor.Availabilities)
-                {
-                    <li>@availability.DayOfWeek</li>
-                }
-            </ul>
-
-            <button @onclick="BookAppointment">Zarezerwuj Wizytę</button>
-        }
-        else
-        {
-            <p>Wybrany lekarz nie ma dostępnych terminów.</p>
-        }
-    }
-}
+<div>
+    <p>Proste demo strony rezerwacji wizyt.</p>
+    <p>W pełnej wersji tutaj byłby formularz do wyboru lekarza i terminu.</p>
+    
+    <div class="mt-3">
+        <a href="/Appointments" class="btn btn-primary">Zobacz dostępnych lekarzy</a>
+    </div>
+</div>
 
 @code {
-    private List<Doctor> DoctorList { get; set; }
-    private Doctor SelectedDoctor { get; set; }
-    private int SelectedDoctorId { get; set; }
-
-    private void BookAppointment()
-    {
-    }
-
-    private void InitSelectedDoctor(ChangeEventArgs args)
-    {
-    }
-
+    // Uproszczona wersja bez złożonej logiki
 }

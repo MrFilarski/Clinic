@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using WebApplication.Models;
+using Microsoft.EntityFrameworkCore;
+using Clinic.Models;
 
 namespace Clinic.Models;
 
@@ -8,7 +8,7 @@ public class ClinicDbContext(DbContextOptions<ClinicDbContext> options) : DbCont
     public DbSet<Availability> Availabilities { get; set; }
     public DbSet<Address> Addresses { get; set; }
     public DbSet<Contact> Contacts { get; set; }
-    public DbSet<WebApplication.Models.Clinic> Clinics { get; set; }
+    public DbSet<Models.Clinic> Clinics { get; set; }
     public DbSet<Person> Persons { get; set; }
     public DbSet<Receptionist> Receptionists { get; set; }
     public DbSet<MedicalStaff> MedicalStaffs { get; set; }
@@ -31,7 +31,7 @@ public class ClinicDbContext(DbContextOptions<ClinicDbContext> options) : DbCont
             .WithMany()
             .HasForeignKey(p => p.Id);
 
-        modelBuilder.Entity<WebApplication.Models.Clinic>()
+        modelBuilder.Entity<Models.Clinic>()
             .HasOne(c => c.Address)
             .WithMany()
             .HasForeignKey(c => c.Id);

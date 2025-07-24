@@ -1,7 +1,14 @@
-﻿namespace WebApplication.Models;
+namespace Clinic.Models;
 
 public class Doctor : MedicalStaff
 {
+    public string FirstName => Name;
+    public string LastName => SurName;
+    public new List<Appointment>? Appointments { get; set; }
+    
     private string MakeReceipt() => "";
-    private static HealthCard ShowPatientHealthCard(Person patient) => new();
+    private static HealthCard ShowPatientHealthCard(Person patient) => new() 
+    { 
+        AttendingPhysician = null
+    };
 }

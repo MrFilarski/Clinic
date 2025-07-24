@@ -1,0 +1,202 @@
+// Prosty system tłumaczeń PL/EN demo
+const translations = {
+    pl: {
+        'main-title': 'NFZ Clinic - Profesjonalna Opieka Medyczna',
+        'hero-1': 'Profesjonalna opieka medyczna na najwyższym poziomie',
+        'hero-2': 'Oferujemy kompleksowe usługi zdrowotne z wykorzystaniem najnowszych technologii medycznych i doświadczenia wykwalifikowanego personelu.',
+        'book-btn': 'Umów wizytę',
+        'services-btn': 'Zobacz usługi',
+        'doctors-btn': 'Poznaj zespół',
+        'news-title': 'Aktualności Kliniki',
+        'contact-btn': 'Kontakt',
+        'booking-btn': 'Umów wizytę',
+        'infoline': 'Infolinia 24h/7: +48 123 456 789',
+        // menu
+        'menu-patient': 'Dla Pacjenta',
+        'menu-services': 'Usługi Medyczne',
+        'menu-doctors': 'Kadra Medyczna',
+        'menu-appointments': 'Wizyty i Terminy',
+        'menu-about': 'O Klinice',
+        'menu-contact': 'Kontakt',
+        // footer
+        'footer-title': 'NFZ Clinic',
+        'footer-links': 'Ważne linki',
+        'footer-doctors': 'Lekarze',
+        'footer-services': 'Usługi',
+        'footer-appointments': 'Wizyty',
+        'footer-contact': 'Kontakt',
+        'footer-privacy': 'Polityka prywatności',
+        'footer-patient': 'Dla pacjenta',
+        'footer-guide': 'Poradnik pacjenta',
+        'footer-online': 'Usługi online',
+        'footer-programs': 'Programy zdrowotne',
+        'footer-prevention': 'Profilaktyka',
+        'footer-contact-title': 'Kontakt',
+        'footer-hours': 'Godziny otwarcia',
+        'footer-hours-mon': 'Pon-Pt: 8:00-20:00',
+        'footer-hours-sat': 'Sob: 9:00-15:00',
+        'footer-infoline': 'Telefoniczna Informacja Pacjenta',
+        'footer-email': 'E-mail',
+        'footer-copyright': '© 2025 NFZ Clinic. Wszystkie prawa zastrzeżone.',
+        'footer-dev': 'Realizacja: AI Development Team',
+        // Booking
+        'booking-title': 'Umów wizytę',
+        'booking-form-title': 'Formularz rezerwacji',
+        'booking-personal-title': 'Dane osobowe',
+        'booking-details-title': 'Szczegóły wizyty',
+        'booking-submit': 'Zarezerwuj wizytę',
+        'booking-phone-title': 'Telefoniczna rejestracja',
+        'booking-onsite-title': 'Rejestracja na miejscu',
+        'booking-email-title': 'Rejestracja e-mail',
+        // Results
+        'results-title': 'Wyniki badań',
+        'results-access': 'Dostęp do wyników',
+        'results-login': 'Zaloguj się',
+        'results-patient': 'Jan Kowalski',
+        'results-latest': 'Najnowsze wyniki',
+        'results-morphology': 'Morfologia krwi pełna',
+        'results-show-details': 'Pokaż szczegóły',
+        'results-hide-details': 'Ukryj szczegóły',
+        'results-biochem': 'Badania biochemiczne',
+        'results-history': 'Historia badań',
+        'results-info': 'Informacje',
+        'results-contact': 'Kontakt',
+        'results-how': 'Jak uzyskać dostęp do wyników?',
+        'results-step-register': 'Zarejestruj się',
+        'results-step-test': 'Wykonaj badania',
+        'results-step-check': 'Sprawdź wyniki',
+        // Services
+        'services-title': 'Usługi medyczne',
+        'services-family': 'Medycyna rodzinna',
+        'services-cardiology': 'Kardiologia',
+        'services-lab': 'Laboratorium',
+        'services-diagnostics': 'Diagnostyka obrazowa',
+        'services-pediatrics': 'Pediatria',
+        'services-gynecology': 'Ginekologia',
+        'services-packages': 'Pakiety badań profilaktycznych',
+        'services-basic': 'Pakiet Podstawowy',
+        'services-extended': 'Pakiet Rozszerzony',
+        'services-premium': 'Pakiet Premium',
+        'services-choose': 'Wybierz pakiet',
+        // News & Doctors
+        'news-title': 'Aktualności Kliniki',
+        'doctors-title': 'Nasi lekarze specjaliści',
+        // Pozostałe strony
+        'portal-title': 'Portal Pacjenta',
+        'tele-title': 'Telemedycyna',
+        'search-title': 'Wyszukiwarka placówek medycznych',
+        'search-btn': 'Szukaj',
+        'prep-title': 'Jak się przygotować do badania?',
+        'rights-title': 'Prawa pacjenta',
+        'contact-title': 'Kontakt',
+    },
+    en: {
+        'main-title': 'NFZ Clinic - Professional Medical Care',
+        'hero-1': 'Professional medical care at the highest level',
+        'hero-2': 'We offer comprehensive health services using the latest medical technologies and experienced staff.',
+        'book-btn': 'Book appointment',
+        'services-btn': 'See services',
+        'doctors-btn': 'Meet our team',
+        'news-title': 'Clinic News',
+        'contact-btn': 'Contact',
+        'booking-btn': 'Book appointment',
+        'infoline': 'Infoline 24/7: +48 123 456 789',
+        // menu
+        'menu-patient': 'For Patient',
+        'menu-services': 'Medical Services',
+        'menu-doctors': 'Medical Staff',
+        'menu-appointments': 'Appointments',
+        'menu-about': 'About Clinic',
+        'menu-contact': 'Contact',
+        // footer
+        'footer-title': 'NFZ Clinic',
+        'footer-links': 'Important links',
+        'footer-doctors': 'Doctors',
+        'footer-services': 'Services',
+        'footer-appointments': 'Appointments',
+        'footer-contact': 'Contact',
+        'footer-privacy': 'Privacy Policy',
+        'footer-patient': 'For patient',
+        'footer-guide': 'Patient guide',
+        'footer-online': 'Online services',
+        'footer-programs': 'Health programs',
+        'footer-prevention': 'Prevention',
+        'footer-contact-title': 'Contact',
+        'footer-hours': 'Opening hours',
+        'footer-hours-mon': 'Mon-Fri: 8:00-20:00',
+        'footer-hours-sat': 'Sat: 9:00-15:00',
+        'footer-infoline': 'Patient Information Line',
+        'footer-email': 'E-mail',
+        'footer-copyright': '© 2025 NFZ Clinic. All rights reserved.',
+        'footer-dev': 'Developed by: AI Development Team',
+        // Booking
+        'booking-title': 'Book appointment',
+        'booking-form-title': 'Booking form',
+        'booking-personal-title': 'Personal data',
+        'booking-details-title': 'Appointment details',
+        'booking-submit': 'Book appointment',
+        'booking-phone-title': 'Phone registration',
+        'booking-onsite-title': 'On-site registration',
+        'booking-email-title': 'E-mail registration',
+        // Results
+        'results-title': 'Test results',
+        'results-access': 'Access to results',
+        'results-login': 'Log in',
+        'results-patient': 'John Smith',
+        'results-latest': 'Latest results',
+        'results-morphology': 'Complete blood count',
+        'results-show-details': 'Show details',
+        'results-hide-details': 'Hide details',
+        'results-biochem': 'Biochemical tests',
+        'results-history': 'Test history',
+        'results-info': 'Information',
+        'results-contact': 'Contact',
+        'results-how': 'How to access your results?',
+        'results-step-register': 'Register',
+        'results-step-test': 'Take tests',
+        'results-step-check': 'Check results',
+        // Services
+        'services-title': 'Medical services',
+        'services-family': 'Family medicine',
+        'services-cardiology': 'Cardiology',
+        'services-lab': 'Laboratory',
+        'services-diagnostics': 'Imaging diagnostics',
+        'services-pediatrics': 'Pediatrics',
+        'services-gynecology': 'Gynecology',
+        'services-packages': 'Preventive test packages',
+        'services-basic': 'Basic package',
+        'services-extended': 'Extended package',
+        'services-premium': 'Premium package',
+        'services-choose': 'Choose package',
+        // News & Doctors
+        'news-title': 'Clinic News',
+        'doctors-title': 'Our doctors',
+        // Other pages
+        'portal-title': 'Patient Portal',
+        'tele-title': 'Telemedicine',
+        'search-title': 'Medical facility search',
+        'search-btn': 'Search',
+        'prep-title': 'How to prepare for a test?',
+        'rights-title': 'Patient rights',
+        'contact-title': 'Contact',
+    }
+};
+
+function setLang(lang) {
+    localStorage.setItem('lang', lang);
+    applyLang(lang);
+}
+
+function applyLang(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+            el.innerText = translations[lang][key];
+        }
+    });
+}
+
+(function() {
+    var lang = localStorage.getItem('lang') || 'pl';
+    applyLang(lang);
+})();

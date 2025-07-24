@@ -1,0 +1,409 @@
+@page "/login"
+@using Clinic.Web.Services
+@inject AuthService AuthService
+@inject IJSRuntime JSRuntime
+@inject NavigationManager Navigation
+
+<PageTitle>Logowanie - NFZ Clinic</PageTitle>
+
+<div class="login-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-sm-9">
+                <div class="login-card">
+                    <!-- Header -->
+                    <div class="login-header">
+                        <div class="nfz-logo-login">
+                            <div class="nfz-circle">
+                                <div class="nfz-cross">
+                                    <div class="cross-vertical"></div>
+                                    <div class="cross-horizontal"></div>
+                                </div>
+                            </div>
+                            <span class="nfz-text">NFZ</span>
+                        </div>
+                        <h2>Logowanie do systemu</h2>
+                        <p class="text-muted">Zaloguj się do systemu NFZ Clinic</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <EditForm Model="loginModel" OnValidSubmit="HandleLogin" class="login-form">
+                        <DataAnnotationsValidator />
+
+                        @if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                @errorMessage
+                                @if (errorDetails.Any())
+                                {
+                                    <ul class="mt-2 mb-0">
+                                        @foreach (var error in errorDetails)
+                                        {
+                                            <li>@error</li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrEmpty(successMessage))
+                        {
+                            <div class="alert alert-success" role="alert">
+                                <i class="fas fa-check-circle me-2"></i>
+                                @successMessage
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">
+                                <i class="fas fa-envelope me-2"></i>Adres email
+                            </label>
+                            <InputText @bind-Value="loginModel.Email" 
+                                     class="form-control" 
+                                     id="email" 
+                                     placeholder="Wprowadź adres email" 
+                                     autocomplete="email" />
+                            <ValidationMessage For="@(() => loginModel.Email)" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-2"></i>Hasło
+                            </label>
+                            <div class="password-input-group">
+                                <InputText @bind-Value="loginModel.Password" 
+                                         type="@(showPassword ? "text" : "password")"
+                                         class="form-control" 
+                                         id="password" 
+                                         placeholder="Wprowadź hasło" 
+                                         autocomplete="current-password" />
+                                <button type="button" 
+                                        class="password-toggle" 
+                                        @onclick="TogglePasswordVisibility"
+                                        tabindex="-1">
+                                    <i class="fas @(showPassword ? "fa-eye-slash" : "fa-eye")"></i>
+                                </button>
+                            </div>
+                            <ValidationMessage For="@(() => loginModel.Password)" />
+                        </div>
+
+                        <div class="form-check">
+                            <InputCheckbox @bind-Value="loginModel.RememberMe" 
+                                         class="form-check-input" 
+                                         id="rememberMe" />
+                            <label class="form-check-label" for="rememberMe">
+                                Zapamiętaj mnie
+                            </label>
+                        </div>
+
+                        <button type="submit" 
+                                class="btn btn-primary btn-login" 
+                                disabled="@isLoading">
+                            @if (isLoading)
+                            {
+                                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                <span>Logowanie...</span>
+                            }
+                            else
+                            {
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                <span>Zaloguj się</span>
+                            }
+                        </button>
+                    </EditForm>
+
+                    <!-- Footer Links -->
+                    <div class="login-footer">
+                        <div class="text-center">
+                            <p class="mb-2">Nie masz konta?</p>
+                            <a href="/register" class="btn btn-outline-primary">
+                                <i class="fas fa-user-plus me-2"></i>
+                                Zarejestruj się
+                            </a>
+                        </div>
+                        
+                        <div class="forgot-password mt-3">
+                            <a href="/forgot-password" class="text-muted">
+                                <i class="fas fa-question-circle me-1"></i>
+                                Zapomniałeś hasła?
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginModel loginModel = new();
+    private bool isLoading = false;
+    private bool showPassword = false;
+    private string errorMessage = "";
+    private string successMessage = "";
+    private List<string> errorDetails = new();
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = "";
+        successMessage = "";
+        errorDetails.Clear();
+
+        try
+        {
+            var request = new LoginRequest
+            {
+                Email = loginModel.Email,
+                Password = loginModel.Password,
+                RememberMe = loginModel.RememberMe
+            };
+
+            var result = await AuthService.LoginAsync(request);
+
+            if (result.Success)
+            {
+                successMessage = result.Message;
+                
+                // Zapisz token do localStorage
+                if (!string.IsNullOrEmpty(result.Token))
+                {
+                    await JSRuntime.InvokeVoidAsync("localStorage.setItem", "authToken", result.Token);
+                }
+
+                // Zapisz informacje o użytkowniku
+                if (result.User != null)
+                {
+                    await JSRuntime.InvokeVoidAsync("localStorage.setItem", "currentUser", 
+                        System.Text.Json.JsonSerializer.Serialize(result.User));
+                }
+
+                // Przekieruj do strony głównej po 1 sekundzie
+                await Task.Delay(1000);
+                Navigation.NavigateTo("/");
+            }
+            else
+            {
+                errorMessage = result.Message;
+                errorDetails = result.Errors;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Wystąpił nieoczekiwany błąd podczas logowania.";
+            errorDetails = new List<string> { ex.Message };
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        showPassword = !showPassword;
+    }
+
+    public class LoginModel
+    {
+        [Required(ErrorMessage = "Email jest wymagany")]
+        [EmailAddress(ErrorMessage = "Nieprawidłowy format email")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Hasło jest wymagane")]
+        public string Password { get; set; } = "";
+
+        public bool RememberMe { get; set; } = false;
+    }
+}
+
+<style>
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.login-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding: 3rem;
+    backdrop-filter: blur(10px);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.nfz-logo-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.nfz-logo-login .nfz-circle {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.nfz-logo-login .nfz-cross .cross-vertical,
+.nfz-logo-login .nfz-cross .cross-horizontal {
+    background: white;
+    position: absolute;
+}
+
+.nfz-logo-login .nfz-cross .cross-vertical {
+    width: 3px;
+    height: 20px;
+}
+
+.nfz-logo-login .nfz-cross .cross-horizontal {
+    width: 20px;
+    height: 3px;
+}
+
+.nfz-logo-login .nfz-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1e40af;
+}
+
+.login-header h2 {
+    color: #1f2937;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.login-form {
+    margin-bottom: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.password-input-group {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+}
+
+.password-toggle:hover {
+    color: #374151;
+}
+
+.form-check {
+    margin-bottom: 1.5rem;
+}
+
+.form-check-label {
+    color: #374151;
+    cursor: pointer;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.875rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+}
+
+.btn-login:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-footer {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.btn-outline-primary {
+    border: 2px solid #3b82f6;
+    color: #3b82f6;
+    border-radius: 12px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.forgot-password a {
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    margin-bottom: 1.5rem;
+}
+
+.validation-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+</style>

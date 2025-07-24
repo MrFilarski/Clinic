@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # Frontend Service (AI #1)
+  clinic-web:
+    build:
+      context: .
+      dockerfile: Clinic.Web/Dockerfile
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+    depends_on:
+      - clinic-api
+    networks:
+      - clinic-network
+
+  # Backend API Service (AI #2)  
+  clinic-api:
+    build:
+      context: .
+      dockerfile: Clinic.API/Dockerfile
+    ports:
+      - "5001:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__ClinicDbConnection=Server=sqlserver;Database=ClinicDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=true;
+    depends_on:
+      - sqlserver
+    networks:
+      - clinic-network
+
+  # Database Service
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Passw0rd
+      - MSSQL_PID=Express
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    networks:
+      - clinic-network
+
+networks:
+  clinic-network:
+    driver: bridge
+
+volumes:
+  sqlserver_data:

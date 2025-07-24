@@ -1,23 +1,20 @@
-﻿using Clinic.Context;
-using Clinic.Entities;
 using Clinic.Models;
 using Microsoft.EntityFrameworkCore;
-using WebApplication.Models;
 
 namespace Clinic.Services;
 
-public class AppointmentService(MyDbContext dbContext)
+public class AppointmentService(ClinicDbContext dbContext)
 {
-    public async Task<List<Visit>> GetAllAppointmentAsync()
-        => await dbContext.Visits.ToListAsync();
+    public async Task<List<Appointment>> GetAllAppointmentAsync()
+        => await dbContext.Appointments.ToListAsync();
 
-    public async Task<Visit> GetAppointment(int id)
-        => (await dbContext.Visits.FindAsync(id))!;
+    public async Task<Appointment> GetAppointment(int id)
+        => (await dbContext.Appointments.FindAsync(id))!;
 
 
-    public async Task AddAppointmentAsync(Visit appointment)
+    public async Task AddAppointmentAsync(Appointment appointment)
     {
-        dbContext.Visits.Add(appointment);
+        dbContext.Appointments.Add(appointment);
         await dbContext.SaveChangesAsync();
     }
 
@@ -29,10 +26,10 @@ public class AppointmentService(MyDbContext dbContext)
 
     public async Task DeleteAppointmentAsync(int id)
     {
-        var appointment = await dbContext.Visits.FindAsync(id);
+        var appointment = await dbContext.Appointments.FindAsync(id);
         if (appointment != null)
         {
-            dbContext.Visits.Remove(appointment);
+            dbContext.Appointments.Remove(appointment);
             await dbContext.SaveChangesAsync();
         }
     }

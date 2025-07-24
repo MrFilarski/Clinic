@@ -1,0 +1,39 @@
+@* Komponent dla listy zalet/cech *@
+<div class="features-section">
+    <h2>@Title</h2>
+    @if (!string.IsNullOrEmpty(Description))
+    {
+        <p class="lead">@Description</p>
+    }
+    
+    <div class="features-list">
+        @foreach (var feature in Features)
+        {
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="@feature.Icon"></i>
+                </div>
+                <div class="feature-content">
+                    <h5>@feature.Title</h5>
+                    @if (!string.IsNullOrEmpty(feature.Description))
+                    {
+                        <p>@feature.Description</p>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Dlaczego warto wybrać naszą klinikę?";
+    [Parameter] public string Description { get; set; } = "";
+    [Parameter] public List<FeatureItem> Features { get; set; } = new();
+
+    public class FeatureItem
+    {
+        public string Icon { get; set; } = "fas fa-check-circle text-primary";
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+    }
+}

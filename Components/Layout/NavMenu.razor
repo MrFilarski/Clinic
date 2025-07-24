@@ -1,19 +1,49 @@
-﻿<nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-    <div class="container-fluid justify-content-evenly">
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                aria-expanded="false" aria-label="Toggle navigation">
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <NavLink class="navbar-brand d-flex align-items-center" href="" Match="NavLinkMatch.All">
+            <div class="brand-logo me-2">
+                <div class="logo-circle">NFZ</div>
+            </div>
+            <span class="brand-text">Przychodnia Lekarska</span>
+        </NavLink>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Przełącz nawigację">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <NavLink href="" Match="NavLinkMatch.All">
-            <span class="nav-link text-bold"></span> Home
-        </NavLink>
-        &nbsp;
-        <NavLink href="/Appointments">
-            <span class="nav-link text-bold"></span> Wizyty
-        </NavLink>
-        &nbsp;
-        <NavLink href="/Login">
-            <span class="nav-link text-bold"></span> Logowanie
-        </NavLink>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                        <i class="fas fa-home me-1"></i>Strona Główna
+                    </NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/Appointments">
+                        <i class="fas fa-user-md me-1"></i>Nasi Lekarze
+                    </NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/AppointmentBooking">
+                        <i class="fas fa-calendar-plus me-1"></i>Umów Wizytę
+                    </NavLink>
+                </li>
+                <li class="nav-item">
+                    <NavLink class="nav-link" href="/Login">
+                        <i class="fas fa-sign-in-alt me-1"></i>Panel Pacjenta
+                    </NavLink>
+                </li>
+            </ul>
+            
+            <div class="navbar-actions">
+                <a href="tel:+48123456789" class="btn btn-outline-primary me-2">
+                    <i class="fas fa-phone me-1"></i>123 456 789
+                </a>
+                <a href="/AppointmentBooking" class="btn btn-primary">
+                    <i class="fas fa-calendar-check me-1"></i>Umów wizytę online
+                </a>
+            </div>
+        </div>
     </div>
 </nav>

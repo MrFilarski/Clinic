@@ -1,5 +1,5 @@
-﻿@page "/login"
-@using WebApplication.Models
+@page "/login"
+@using Clinic.Models
 
 <h3>Login</h3>
 
@@ -24,7 +24,7 @@
 </EditForm>
 
 @code {
-    private Contact loginModel = new();
+    private LoginModel loginModel = new();
 
     private async Task LoginUser()
     {
@@ -32,7 +32,7 @@
         Console.WriteLine(userExists ? "Użytkownik zalogowany!" : "Nieprawidłowe dane logowania.");
     }
     
-    private static Task<bool> CheckUserInDatabase(Contact user) =>
+    private static Task<bool> CheckUserInDatabase(LoginModel user) =>
         Task.FromResult(user is { Email: "test@example.com", PhoneNumber: "123456789" });
 
 }

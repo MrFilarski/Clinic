@@ -1,0 +1,226 @@
+﻿@inherits LayoutComponentBase
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <PageTitle>NFZ Clinic - Profesjonalna Opieka Medyczna</PageTitle>
+</head>
+
+<body class="nfz-layout">
+    <!-- Accessibility Navigation -->
+    <ul class="navigation-menu-wcag sr-only">
+        <li><a href="#main-menu">Przejdź do menu głównego</a></li>
+        <li><a href="#main-content">Przejdź do treści</a></li>
+    </ul>
+
+    <!-- Header -->
+    <header id="header" class="nfz-header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="header-logo">
+                    <a href="/">
+                        <div class="nfz-logo-container">
+                            <div class="nfz-logo">
+                                <div class="nfz-circle">
+                                    <div class="nfz-cross">
+                                        <div class="cross-vertical"></div>
+                                        <div class="cross-horizontal"></div>
+                                    </div>
+                                </div>
+                                <span class="nfz-text">NFZ</span>
+                            </div>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-main">NFZ Clinic</span>
+                            <span class="logo-sub">Profesjonalna opieka medyczna</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Header Tools -->
+                <div class="header-tools">
+                    <!-- Motyw -->
+                    <div class="theme-tool">
+                        <button type="button" class="theme-btn" onclick="setTheme('light')" title="Motyw jasny"><i class="fas fa-sun"></i></button>
+                        <button type="button" class="theme-btn" onclick="setTheme('dark')" title="Motyw ciemny"><i class="fas fa-moon"></i></button>
+                        <button type="button" class="theme-btn" onclick="setTheme('contrast')" title="Wysoki kontrast"><i class="fas fa-adjust"></i></button>
+                    </div>
+                    <!-- Język -->
+                    <div class="lang-tool">
+                        <button type="button" class="lang-btn" onclick="setLang('pl')">PL</button>
+                        <button type="button" class="lang-btn" onclick="setLang('en')">EN</button>
+                    </div>
+                    <!-- Font Size -->
+                    <div class="font-tool">
+                        <button type="button" class="font-size" data-size="small">A</button>
+                        <button type="button" class="font-size" data-size="medium">A+</button>
+                        <button type="button" class="font-size" data-size="large">A++</button>
+                    </div>
+                    <!-- Contact Info -->
+                    <div class="header-contact">
+                        <a href="tel:+48123456789" class="infolinia">
+                            <i class="fas fa-phone"></i>
+                            <span data-i18n="infoline">Infolinia 24h/7: +48 123 456 789</span>
+                        </a>
+                    </div>
+                    <!-- Language/Menu -->
+                    <div class="header-actions">
+                        <a href="/contact" class="btn-secondary" data-i18n="contact-btn">Kontakt</a>
+                        <a href="/booking" class="btn-primary" data-i18n="booking-btn">Umów wizytę</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav id="main-menu" class="main-navigation">
+        <div class="container">
+            <NavMenu />
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        @Body
+    </main>
+
+    <!-- Footer -->
+    <footer class="nfz-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="row">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-section">
+                            <h5 data-i18n="footer-title">NFZ Clinic</h5>
+                            <div class="footer-logo">
+                                <div class="nfz-logo-footer">
+                                    <div class="nfz-circle-footer">
+                                        <div class="nfz-cross">
+                                            <div class="cross-vertical"></div>
+                                            <div class="cross-horizontal"></div>
+                                        </div>
+                                    </div>
+                                    <span class="nfz-text-footer">NFZ</span>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-section">
+                            <h6 data-i18n="footer-links">Ważne linki</h6>
+                            <ul class="footer-links">
+                                <li><a href="/doctors" data-i18n="footer-doctors">Lekarze</a></li>
+                                <li><a href="/services" data-i18n="footer-services">Usługi</a></li>
+                                <li><a href="/appointments" data-i18n="footer-appointments">Wizyty</a></li>
+                                <li><a href="/contact" data-i18n="footer-contact">Kontakt</a></li>
+                                <li><a href="/privacy" data-i18n="footer-privacy">Polityka prywatności</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-section">
+                            <h6 data-i18n="footer-patient">Dla pacjenta</h6>
+                            <ul class="footer-links">
+                                <li><a href="/patient-guide" data-i18n="footer-guide">Poradnik pacjenta</a></li>
+                                <li><a href="/online-services" data-i18n="footer-online">Usługi online</a></li>
+                                <li><a href="/health-programs" data-i18n="footer-programs">Programy zdrowotne</a></li>
+                                <li><a href="/prevention" data-i18n="footer-prevention">Profilaktyka</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="footer-section">
+                            <h6 data-i18n="footer-contact-title">Kontakt</h6>
+                            <div class="contact-info">
+                                <p><strong data-i18n="footer-title">NFZ Clinic</strong><br>
+                                ul. Medyczna 1<br>
+                                00-001 Warszawa</p>
+                                <p><strong data-i18n="footer-hours">Godziny otwarcia</strong><br>
+                                <span data-i18n="footer-hours-mon">Pon-Pt: 8:00-20:00</span><br>
+                                <span data-i18n="footer-hours-sat">Sob: 9:00-15:00</span></p>
+                                <p><strong data-i18n="footer-infoline">Telefoniczna Informacja Pacjenta</strong><br>
+                                +48 123 456 789</p>
+                                <p><strong data-i18n="footer-email">E-mail</strong><br>
+                                <a href="mailto:kontakt@clinic.pl">kontakt@clinic.pl</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="footer-bottom">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="copyright" data-i18n="footer-copyright">&copy; 2025 NFZ Clinic. Wszystkie prawa zastrzeżone.</p>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <p class="realizacja" data-i18n="footer-dev">Realizacja: <strong>AI Development Team</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="globalLoader" class="global-loader hidden">
+        <div class="spinner"></div>
+    </div>
+    <script src="_framework/blazor.server.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        
+        function showSlide(index) {
+            if (slides.length === 0) return;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            currentSlide = (index + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            if (indicators[currentSlide]) {
+                indicators[currentSlide].classList.add('active');
+            }
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+        
+        // Auto-play slider
+        setInterval(nextSlide, 5000);
+        
+        // Font size controls
+        const fontSizeButtons = document.querySelectorAll('.font-size');
+        fontSizeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const size = this.getAttribute('data-size');
+                document.body.classList.remove('font-small', 'font-medium', 'font-large');
+                document.body.classList.add('font-' + size);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,21 +1,20 @@
-﻿using Clinic.Context;
-using Clinic.Entities;
+using Clinic.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Clinic.Services;
 
-public class PersonService(MyDbContext dbContext)
+public class PersonService(ClinicDbContext dbContext)
 {
     public async Task<List<Person>> GetAllPersonAsync()
-        => await dbContext.People.ToListAsync();
+        => await dbContext.Persons.ToListAsync();
 
-    public async Task<Person> GetAppointment(int id)
-        => (await dbContext.People.FindAsync(id))!;
+    public async Task<Person> GetPerson(int id)
+        => (await dbContext.Persons.FindAsync(id))!;
 
 
     public async Task AddPersonAsync(Person p)
     {
-        dbContext.People.Add(p);
+        dbContext.Persons.Add(p);
         await dbContext.SaveChangesAsync();
     }
 
@@ -27,10 +26,10 @@ public class PersonService(MyDbContext dbContext)
 
     public async Task DeletePersonAsync(int id)
     {
-        var person = await dbContext.People.FindAsync(id);
+        var person = await dbContext.Persons.FindAsync(id);
         if (person != null)
         {
-            dbContext.People.Remove(person);
+            dbContext.Persons.Remove(person);
             await dbContext.SaveChangesAsync();
         }
     }

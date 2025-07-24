@@ -1,0 +1,33 @@
+@page "/news/{id:int}"
+@using Microsoft.AspNetCore.Components
+@code {
+    [Parameter] public int id { get; set; }
+    private string title = "";
+    private string content = "";
+    protected override void OnParametersSet()
+    {
+        switch (id)
+        {
+            case 1:
+                title = "Nowe procedury bezpieczeństwa pacjentów";
+                content = "Wprowadziliśmy nowe procedury mające na celu zwiększenie bezpieczeństwa naszych pacjentów. Poznaj szczegóły nowych regulacji obowiązujących od 1 sierpnia 2025 r.";
+                break;
+            case 2:
+                title = "Rozszerzenie godzin przyjęć specjalistycznych";
+                content = "Od sierpnia wydłużamy godziny przyjęć u specjalistów. Nowe terminy dostępne są w systemie rejestracji online.";
+                break;
+            case 3:
+                title = "Program profilaktyki zdrowotnej 2025";
+                content = "Ruszył nowy program profilaktyczny dla pacjentów powyżej 40. roku życia. Darmowe badania przesiewowe dostępne od września.";
+                break;
+            default:
+                title = "Nie znaleziono aktualności";
+                content = "Przepraszamy, nie znaleziono wybranej wiadomości.";
+                break;
+        }
+    }
+}
+
+<h1>@title</h1>
+<p>@content</p>
+<a href="/news">Powrót do listy aktualności</a>
