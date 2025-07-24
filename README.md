@@ -1,3 +1,105 @@
+# NFZ Clinic – Dokumentacja graficzna
+
+## Architektura projektu
+
+```mermaid
+graph TD
+    subgraph Frontend (Blazor Server)
+        A1[MainLayout.razor]
+        A2[NavMenu.razor]
+        A3[Pages/*.razor]
+        A4[wwwroot (CSS, JS, images)]
+    end
+    subgraph Backend (API)
+        B1[AuthController.cs]
+        B2[AuthService.cs]
+        B3[ClinicDbContext.cs]
+        B4[Models/DTOs]
+    end
+    subgraph Baza danych
+        C1[(SQL Server)]
+    end
+    A1 --> A2
+    A1 --> A3
+    A1 --> A4
+    A3 -- HTTP (REST) --> B1
+    B1 -- DI --> B2
+    B2 -- EF Core --> B3
+    B3 -- ORM --> C1
+    B1 -- DTOs --> B4
+    B2 -- DTOs --> B4
+```
+
+---
+
+## Opis graficzny
+- **Frontend (Blazor Server)**: 
+  - `MainLayout.razor` zarządza układem, ładuje menu (`NavMenu.razor`) i strony (`Pages/*.razor`).
+  - Pliki statyczne (CSS, JS, obrazy) w `wwwroot`.
+- **Backend (API)**:
+  - `AuthController.cs` obsługuje żądania REST (logowanie, rejestracja, profil).
+  - `AuthService.cs` implementuje logikę autoryzacji i użytkowników.
+  - `ClinicDbContext.cs` – dostęp do bazy przez Entity Framework Core.
+  - Modele i DTO w `Models/DTOs`.
+- **Baza danych**:
+  - SQL Server, zarządzany przez EF Core.
+
+---
+
+## Przepływ danych
+1. Użytkownik korzysta z Blazor (frontend), np. rejestruje się lub loguje.
+2. Blazor wysyła żądanie HTTP do API (`AuthController`).
+3. Kontroler wywołuje serwis (`AuthService`), który korzysta z bazy przez `ClinicDbContext`.
+4. Odpowiedź wraca do Blazor i jest wyświetlana użytkownikowi.
+
+---
+
+## Schemat katalogów (uproszczony)
+
+```text
+Clinic/
+├── Clinic.Web/           # Frontend Blazor
+│   ├── Shared/           # Layout, menu
+│   ├── Pages/            # Strony
+│   └── wwwroot/          # Statyczne pliki
+├── Clinic.API/           # Backend API
+│   ├── Controllers/      # Kontrolery REST
+│   ├── Services/         # Logika biznesowa
+│   └── ...
+├── Clinic.Core/          # Modele, DTO
+├── Clinic.Data/          # Migracje, seedy
+└── docker-compose.yml    # Uruchamianie całości
+```
+
+---
+
+## Przykładowy przepływ logowania
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Blazor
+    participant API
+    participant DB
+    User->>Blazor: Wpisuje login/hasło
+    Blazor->>API: POST /api/auth/login
+    API->>DB: Sprawdza dane użytkownika
+    DB-->>API: Wynik autoryzacji
+    API-->>Blazor: Token JWT lub błąd
+    Blazor-->>User: Wyświetla wynik
+```
+
+---
+
+## Legenda
+- **Strzałki**: kierunek przepływu danych
+- **Prostokąty**: pliki/katalogi/kroki
+- **Owal**: baza danych
+
+---
+
+## Podgląd diagramów
+Aby zobaczyć diagramy, otwórz README.md na GitHubie lub w VS Code z rozszerzeniem obsługującym Mermaid.
 # NFZ Clinic – Dokumentacja projektu
 
 ## Spis treści
