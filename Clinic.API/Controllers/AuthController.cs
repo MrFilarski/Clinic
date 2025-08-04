@@ -1,265 +1,245 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using System.ComponentModel.DataAnnotations;
 using Clinic.API.Services;
 using Clinic.Core.DTOs;
 
 namespace Clinic.API.Controllers;
 
+/// <summary>
+/// Authentication and authorization endpoints
+/// </summary>
 [ApiController]
 [Route("api/[controller]")]
-public class AuthController : ControllerBase
+[Produces("application/json")]
+public sealed class AuthController : ControllerBase
 {
     private readonly IAuthService _authService;
     private readonly ILogger<AuthController> _logger;
 
     public AuthController(IAuthService authService, ILogger<AuthController> logger)
     {
-        _authService = authService;
-        _logger = logger;
+        _authService = authService ?? throw new ArgumentNullException(nameof(authService));
+        _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
     /// <summary>
-    /// Aktualizacja profilu zalogowanego użytkownika
+    /// Register a new user account
     /// </summary>
-    /// <param name="updateProfileDto">Nowe dane profilu</param>
-    /// <returns>Zaktualizowany profil</returns>
-    [HttpPut("me")]
-    [Authorize]
-    [ProducesResponseType(typeof(UserDto), 200)]
-    [ProducesResponseType(400)]
-    [ProducesResponseType(401)]
-    public async Task<ActionResult<UserDto>> UpdateProfile([FromBody] UpdateProfileDto updateProfileDto)
-    {
-        try
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            var userIdClaim = User.FindFirst("userId")?.Value;
-            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
-            {
-                return Unauthorized(new { message = "Nieprawidłowy token" });
-            }
-
-            var updatedUser = await _authService.UpdateProfileAsync(userId, updateProfileDto);
-            if (updatedUser == null)
-            {
-                return NotFound(new { message = "Użytkownik nie został znaleziony" });
-            }
-
-            return Ok(updatedUser);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Error in UpdateProfile endpoint");
-            return StatusCode(500, new { message = "Wystąpił błąd serwera" });
-        }
-    }
-
-    /// <summary>
-    /// Rejestracja nowego użytkownika
-    /// </summary>
-    /// <param name="registerDto">Dane rejestracyjne</param>
-    /// <returns>Rezultat rejestracji</returns>
+    /// <param name="registerDto">User registration data</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Registration result</returns>
+    /// <response code="200">Registration successful</response>
+    /// <response code="400">Invalid input data</response>
+    /// <response code="409">User already exists</response>
     [HttpPost("register")]
-    [ProducesResponseType(typeof(AuthResponseDto), 200)]
-    [ProducesResponseType(typeof(AuthResponseDto), 400)]
-    public async Task<ActionResult<AuthResponseDto>> Register([FromBody] RegisterDto registerDto)
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<AuthResponseDto>> Register(
+        [FromBody] RegisterDto registerDto,
+        CancellationToken cancellationToken = default)
     {
-        try
+        if (!ModelState.IsValid)
         {
-            if (!ModelState.IsValid)
-            {
-                var errors = ModelState.Values
-                    .SelectMany(v => v.Errors)
-                    .Select(e => e.ErrorMessage)
-                    .ToList();
-
-                return BadRequest(new AuthResponseDto
-                {
-                    Success = false,
-                    Message = "Dane są nieprawidłowe",
-                    Errors = errors
-                });
-            }
-
-            var result = await _authService.RegisterAsync(registerDto);
-
-            if (!result.Success)
-            {
-                return BadRequest(result);
-            }
-
-            return Ok(result);
+            return BadRequest(CreateValidationErrorResponse());
         }
-        catch (Exception ex)
+
+        var result = await _authService.RegisterAsync(registerDto, cancellationToken);
+
+        if (!result.Success)
         {
-            _logger.LogError(ex, "Error in Register endpoint");
-            return StatusCode(500, new AuthResponseDto
-            {
-                Success = false,
-                Message = "Wystąpił błąd serwera",
-                Errors = new List<string> { "Błąd wewnętrzny serwera" }
-            });
+            var statusCode = result.Message.Contains("already exists", StringComparison.OrdinalIgnoreCase)
+                ? StatusCodes.Status409Conflict
+                : StatusCodes.Status400BadRequest;
+
+            return StatusCode(statusCode, result);
         }
+
+        return Ok(result);
     }
 
     /// <summary>
-    /// Logowanie użytkownika
+    /// Authenticate user and return JWT token
     /// </summary>
-    /// <param name="loginDto">Dane logowania</param>
-    /// <returns>Token JWT i dane użytkownika</returns>
+    /// <param name="loginDto">User login credentials</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Authentication result with JWT token</returns>
+    /// <response code="200">Login successful</response>
+    /// <response code="400">Invalid input data</response>
+    /// <response code="401">Invalid credentials</response>
     [HttpPost("login")]
-    [ProducesResponseType(typeof(AuthResponseDto), 200)]
-    [ProducesResponseType(typeof(AuthResponseDto), 400)]
-    [ProducesResponseType(typeof(AuthResponseDto), 401)]
-    public async Task<ActionResult<AuthResponseDto>> Login([FromBody] LoginDto loginDto)
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(AuthResponseDto), StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult<AuthResponseDto>> Login(
+        [FromBody] LoginDto loginDto,
+        CancellationToken cancellationToken = default)
     {
-        try
+        if (!ModelState.IsValid)
         {
-            if (!ModelState.IsValid)
-            {
-                var errors = ModelState.Values
-                    .SelectMany(v => v.Errors)
-                    .Select(e => e.ErrorMessage)
-                    .ToList();
-
-                return BadRequest(new AuthResponseDto
-                {
-                    Success = false,
-                    Message = "Dane są nieprawidłowe",
-                    Errors = errors
-                });
-            }
-
-            var result = await _authService.LoginAsync(loginDto);
-
-            if (!result.Success)
-            {
-                return Unauthorized(result);
-            }
-
-            return Ok(result);
+            return BadRequest(CreateValidationErrorResponse());
         }
-        catch (Exception ex)
+
+        var result = await _authService.LoginAsync(loginDto, cancellationToken);
+
+        if (!result.Success)
         {
-            _logger.LogError(ex, "Error in Login endpoint");
-            return StatusCode(500, new AuthResponseDto
-            {
-                Success = false,
-                Message = "Wystąpił błąd serwera",
-                Errors = new List<string> { "Błąd wewnętrzny serwera" }
-            });
+            return Unauthorized(result);
         }
+
+        return Ok(result);
     }
 
     /// <summary>
-    /// Pobieranie danych aktualnie zalogowanego użytkownika
+    /// Get current authenticated user profile
     /// </summary>
-    /// <returns>Dane użytkownika</returns>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Current user data</returns>
+    /// <response code="200">User data retrieved successfully</response>
+    /// <response code="401">Not authenticated</response>
+    /// <response code="404">User not found</response>
     [HttpGet("me")]
     [Authorize]
-    [ProducesResponseType(typeof(UserDto), 200)]
-    [ProducesResponseType(401)]
-    [ProducesResponseType(404)]
-    public async Task<ActionResult<UserDto>> GetCurrentUser()
+    [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<UserDto>> GetCurrentUser(CancellationToken cancellationToken = default)
     {
-        try
+        var userId = GetCurrentUserId();
+        if (userId == null)
         {
-            var userIdClaim = User.FindFirst("userId")?.Value;
-            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
-            {
-                return Unauthorized(new { message = "Nieprawidłowy token" });
-            }
-
-            var user = await _authService.GetUserByIdAsync(userId);
-            if (user == null)
-            {
-                return NotFound(new { message = "Użytkownik nie został znaleziony" });
-            }
-
-            return Ok(user);
+            return Unauthorized(new { message = "Invalid token" });
         }
-        catch (Exception ex)
+
+        var user = await _authService.GetUserByIdAsync(userId.Value, cancellationToken);
+        if (user == null)
         {
-            _logger.LogError(ex, "Error in GetCurrentUser endpoint");
-            return StatusCode(500, new { message = "Wystąpił błąd serwera" });
+            return NotFound(new { message = "User not found" });
         }
+
+        return Ok(user);
     }
 
     /// <summary>
-    /// Wylogowanie użytkownika (invalidacja tokenu po stronie klienta)
+    /// Update current user profile
     /// </summary>
-    /// <returns>Potwierdzenie wylogowania</returns>
-    [HttpPost("logout")]
+    /// <param name="updateProfileDto">Profile update data</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Updated user profile</returns>
+    /// <response code="200">Profile updated successfully</response>
+    /// <response code="400">Invalid input data</response>
+    /// <response code="401">Not authenticated</response>
+    /// <response code="404">User not found</response>
+    [HttpPut("me")]
     [Authorize]
-    [ProducesResponseType(200)]
-    public ActionResult Logout()
+    [ProducesResponseType(typeof(UserDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<UserDto>> UpdateProfile(
+        [FromBody] UpdateProfileDto updateProfileDto,
+        CancellationToken cancellationToken = default)
     {
-        // W przypadku JWT tokenu, wylogowanie odbywa się po stronie klienta
-        // poprzez usunięcie tokenu z local storage
-        return Ok(new { message = "Wylogowano pomyślnie" });
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(CreateValidationErrorResponse());
+        }
+
+        var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized(new { message = "Invalid token" });
+        }
+
+        var updatedUser = await _authService.UpdateProfileAsync(userId.Value, updateProfileDto, cancellationToken);
+        if (updatedUser == null)
+        {
+            return NotFound(new { message = "User not found" });
+        }
+
+        return Ok(updatedUser);
     }
 
     /// <summary>
-    /// Zmiana hasła użytkownika
+    /// Change user password
     /// </summary>
-    /// <param name="changePasswordDto">Dane do zmiany hasła</param>
-    /// <returns>Rezultat zmiany hasła</returns>
+    /// <param name="changePasswordDto">Password change data</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Password change result</returns>
+    /// <response code="200">Password changed successfully</response>
+    /// <response code="400">Invalid input data or current password incorrect</response>
+    /// <response code="401">Not authenticated</response>
     [HttpPost("change-password")]
     [Authorize]
-    [ProducesResponseType(200)]
-    [ProducesResponseType(400)]
-    [ProducesResponseType(401)]
-    public async Task<ActionResult> ChangePassword([FromBody] ChangePasswordDto changePasswordDto)
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<ActionResult> ChangePassword(
+        [FromBody] ChangePasswordDto changePasswordDto,
+        CancellationToken cancellationToken = default)
     {
-        try
+        if (!ModelState.IsValid)
         {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            var userIdClaim = User.FindFirst("userId")?.Value;
-            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
-            {
-                return Unauthorized(new { message = "Nieprawidłowy token" });
-            }
-
-            var result = await _authService.ChangePasswordAsync(
-                userId, 
-                changePasswordDto.CurrentPassword, 
-                changePasswordDto.NewPassword);
-
-            if (!result)
-            {
-                return BadRequest(new { message = "Nieprawidłowe aktualne hasło" });
-            }
-
-            return Ok(new { message = "Hasło zostało zmienione pomyślnie" });
+            return BadRequest(CreateValidationErrorResponse());
         }
-        catch (Exception ex)
+
+        var userId = GetCurrentUserId();
+        if (userId == null)
         {
-            _logger.LogError(ex, "Error in ChangePassword endpoint");
-            return StatusCode(500, new { message = "Wystąpił błąd serwera" });
+            return Unauthorized(new { message = "Invalid token" });
         }
+
+        var success = await _authService.ChangePasswordAsync(
+            userId.Value,
+            changePasswordDto.CurrentPassword,
+            changePasswordDto.NewPassword,
+            cancellationToken);
+
+        if (!success)
+        {
+            return BadRequest(new { message = "Current password is incorrect or user not found" });
+        }
+
+        return Ok(new { message = "Password changed successfully" });
     }
-}
 
-public class ChangePasswordDto
-{
-    [Required(ErrorMessage = "Aktualne hasło jest wymagane")]
-    public string CurrentPassword { get; set; } = string.Empty;
-    
-    [Required(ErrorMessage = "Nowe hasło jest wymagane")]
-    [StringLength(100, MinimumLength = 6, ErrorMessage = "Hasło musi mieć minimum 6 znaków")]
-    public string NewPassword { get; set; } = string.Empty;
-    
-    [Required(ErrorMessage = "Potwierdzenie hasła jest wymagane")]
-    [Compare("NewPassword", ErrorMessage = "Hasła nie są identyczne")]
-    public string ConfirmNewPassword { get; set; } = string.Empty;
+    /// <summary>
+    /// Logout user (client-side token invalidation)
+    /// </summary>
+    /// <returns>Logout confirmation</returns>
+    /// <response code="200">Logout successful</response>
+    [HttpPost("logout")]
+    [Authorize]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    public ActionResult Logout()
+    {
+        // For JWT tokens, logout is handled client-side by removing the token
+        return Ok(new { message = "Logged out successfully" });
+    }
+
+    #region Private Methods
+
+    private int? GetCurrentUserId()
+    {
+        var userIdClaim = User.FindFirst("userId")?.Value;
+        return int.TryParse(userIdClaim, out var userId) ? userId : null;
+    }
+
+    private AuthResponseDto CreateValidationErrorResponse()
+    {
+        var errors = ModelState.Values
+            .SelectMany(v => v.Errors)
+            .Select(e => e.ErrorMessage)
+            .ToList();
+
+        return new AuthResponseDto
+        {
+            Success = false,
+            Message = "Invalid input data",
+            Errors = errors
+        };
+    }
+
+    #endregion
 }
