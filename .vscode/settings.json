@@ -1,0 +1,88 @@
+{
+    "git.inputValidation": true,
+    "git.inputValidationLength": 72,
+    "git.inputValidationSubjectLength": 50,
+    "git.verboseCommit": true,
+    "git.alwaysSignOff": false,
+    "git.enableCommitSigning": false,
+    
+    // Conventional Commits extension settings
+    "conventionalCommits.emojiFormat": "emoji",
+    "conventionalCommits.includeBodyAndFooter": true,
+    "conventionalCommits.gitmoji": false,
+    "conventionalCommits.promptBody": true,
+    "conventionalCommits.promptFooter": false,
+    "conventionalCommits.autoComplete": true,
+    
+    // Git Graph settings
+    "git-graph.commitDetailsView.location": "Inline",
+    "git-graph.showCommitsOnlyReferencedByTags": false,
+    "git-graph.showUncommittedChanges": true,
+    
+    // GitLens settings
+    "gitlens.codeLens.enabled": true,
+    "gitlens.currentLine.enabled": true,
+    "gitlens.hovers.enabled": true,
+    "gitlens.blame.compact": false,
+    "gitlens.blame.heatmap.enabled": true,
+    
+    // File associations
+    "files.associations": {
+        ".git-hooks/*": "shellscript",
+        "*.ps1": "powershell"
+    },
+    
+    // Tasks for git hooks
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Install Git Hooks",
+                "type": "shell",
+                "command": "pwsh",
+                "args": ["-ExecutionPolicy", "Bypass", "-File", ".git-hooks/install-hooks.ps1"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "problemMatcher": []
+            },
+            {
+                "label": "Test Pre-commit Hook",
+                "type": "shell",
+                "command": "bash",
+                "args": [".git-hooks/pre-commit"],
+                "group": "test",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            }
+        ]
+    },
+    
+    // Recommended extensions
+    "extensions": {
+        "recommendations": [
+            "vivaxy.vscode-conventional-commits",
+            "mhutchie.git-graph",
+            "eamodio.gitlens",
+            "ms-vscode.powershell",
+            "timonwong.shellcheck"
+        ]
+    },
+    
+    // Workspace specific settings
+    "editor.rulers": [50, 72, 80],
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrapColumn": 80,
+    
+    // Git commit template
+    "git.useEditorAsCommitInput": true,
+    "git.terminalAuthentication": true
+}
