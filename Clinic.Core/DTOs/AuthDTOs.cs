@@ -73,3 +73,36 @@ public class AuthResponseDto
     public UserDto? User { get; set; }
     public List<string> Errors { get; set; } = new();
 }
+
+public class UpdateProfileDto
+{
+    [Required(ErrorMessage = "Imię jest wymagane")]
+    [StringLength(100, ErrorMessage = "Imię nie może być dłuższe niż 100 znaków")]
+    public string FirstName { get; set; } = string.Empty;
+    
+    [Required(ErrorMessage = "Nazwisko jest wymagane")]
+    [StringLength(100, ErrorMessage = "Nazwisko nie może być dłuższe niż 100 znaków")]
+    public string LastName { get; set; } = string.Empty;
+    
+    [Phone(ErrorMessage = "Nieprawidłowy format numeru telefonu")]
+    public string? PhoneNumber { get; set; }
+    
+    [Required(ErrorMessage = "Data urodzenia jest wymagana")]
+    public DateTime DateOfBirth { get; set; }
+}
+
+public class ChangePasswordDto
+{
+    [Required(ErrorMessage = "Aktualne hasło jest wymagane")]
+    public string CurrentPassword { get; set; } = string.Empty;
+    
+    [Required(ErrorMessage = "Nowe hasło jest wymagane")]
+    [StringLength(100, MinimumLength = 6, ErrorMessage = "Hasło musi mieć minimum 6 znaków")]
+    [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]", 
+        ErrorMessage = "Hasło musi zawierać małą literę, dużą literę, cyfrę i znak specjalny")]
+    public string NewPassword { get; set; } = string.Empty;
+    
+    [Required(ErrorMessage = "Potwierdzenie nowego hasła jest wymagane")]
+    [Compare("NewPassword", ErrorMessage = "Hasła nie są identyczne")]
+    public string ConfirmNewPassword { get; set; } = string.Empty;
+}
