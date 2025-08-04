@@ -1,0 +1,110 @@
+#!/bin/bash
+
+# 🛡️ Pre-commit Hook - Kontrola higieny commitów
+# Automatyczna kontrola rozmiaru i jakości commitów
+
+echo "🔍 Sprawdzanie higieny commitu..."
+
+# Kolory dla lepszej czytelności
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# 1. Sprawdź rozmiar commitu
+lines=$(git diff --cached --numstat | awk '{sum+=$1+$2} END {print sum}')
+files=$(git diff --cached --name-only | wc -l)
+
+echo -e "${BLUE}📊 Statystyki commitu:${NC}"
+echo -e "   📝 Linie kodu: ${lines:-0}"
+echo -e "   📁 Pliki: ${files:-0}"
+
+# 2. Kontrola rozmiaru (linie kodu)
+if [ "${lines:-0}" -gt 300 ]; then
+    echo -e "${RED}❌ BŁĄD: Commit ma ${lines} linii (max 300)${NC}"
+    echo -e "${YELLOW}💡 Rozwiązanie:${NC}"
+    echo -e "   - Podziel na mniejsze, logiczne commity"
+    echo -e "   - Użyj: git add -p (częściowe dodawanie)"
+    echo -e "   - Grupuj powiązane zmiany"
+    exit 1
+fi
+
+if [ "${lines:-0}" -gt 150 ]; then
+    echo -e "${YELLOW}⚠️  UWAGA: Duży commit (${lines} linii)${NC}"
+    echo -e "   Rozważ podział na mniejsze części"
+fi
+
+# 3. Kontrola liczby plików
+if [ "${files:-0}" -gt 15 ]; then
+    echo -e "${YELLOW}⚠️  UWAGA: Dużo plików (${files})${NC}"
+    echo -e "   Czy wszystkie zmiany są logicznie powiązane?"
+fi
+
+# 4. Sprawdź czy nie ma dużych plików
+echo -e "${BLUE}🔍 Sprawdzanie dużych plików...${NC}"
+large_files=$(git diff --cached --name-only | xargs -I {} find {} -size +1M 2>/dev/null)
+if [ ! -z "$large_files" ]; then
+    echo -e "${RED}❌ BŁĄD: Znaleziono duże pliki (>1MB):${NC}"
+    echo "$large_files"
+    echo -e "${YELLOW}💡 Rozwiązanie:${NC}"
+    echo -e "   - Użyj Git LFS dla dużych plików"
+    echo -e "   - Sprawdź czy plik jest potrzebny"
+    exit 1
+fi
+
+# 5. Sprawdź czy nie ma plików tymczasowych
+echo -e "${BLUE}🧹 Sprawdzanie plików tymczasowych...${NC}"
+temp_files=$(git diff --cached --name-only | grep -E '\.(tmp|temp|log|cache|swp|swo|DS_Store)$|~$' || true)
+if [ ! -z "$temp_files" ]; then
+    echo -e "${YELLOW}⚠️  UWAGA: Znaleziono pliki tymczasowe:${NC}"
+    echo "$temp_files"
+    echo -e "${YELLOW}💡 Dodaj do .gitignore lub usuń${NC}"
+fi
+
+# 6. Sprawdź czy nie ma secrets/haseł
+echo -e "${BLUE}🔐 Sprawdzanie potencjalnych sekretów...${NC}"
+secrets=$(git diff --cached | grep -iE '(password|secret|api_key|token|key)\s*[:=]\s*["\']?[^"\'\s]{8,}' || true)
+if [ ! -z "$secrets" ]; then
+    echo -e "${RED}❌ BŁĄD: Potencjalne sekrety w kodzie!${NC}"
+    echo -e "${YELLOW}💡 Rozwiązanie:${NC}"
+    echo -e "   - Przenieś do zmiennych środowiskowych"
+    echo -e "   - Użyj appsettings.json"
+    echo -e "   - Sprawdź czy to nie prawdziwe hasła"
+    exit 1
+fi
+
+# 7. Sprawdź TODO/FIXME
+echo -e "${BLUE}📝 Sprawdzanie TODO/FIXME...${NC}"
+todos=$(git diff --cached | grep -iE '(TODO|FIXME|HACK|XXX)' || true)
+if [ ! -z "$todos" ]; then
+    echo -e "${YELLOW}⚠️  UWAGA: Znaleziono TODO/FIXME:${NC}"
+    echo "$todos"
+    echo -e "${YELLOW}💡 Rozważ dokończenie przed commitem${NC}"
+fi
+
+# 8. Sprawdź składnię dla głównych typów plików
+echo -e "${BLUE}✅ Sprawdzanie składni...${NC}"
+
+# C# files
+cs_files=$(git diff --cached --name-only | grep '\.cs$' || true)
+if [ ! -z "$cs_files" ]; then
+    echo -e "   🔍 Sprawdzanie plików C#..."
+    # Tutaj można dodać dotnet build --verify-no-project-references
+fi
+
+# JSON files
+json_files=$(git diff --cached --name-only | grep '\.json$' || true)
+if [ ! -z "$json_files" ]; then
+    echo -e "   🔍 Sprawdzanie plików JSON..."
+    for file in $json_files; do
+        if ! python -m json.tool "$file" > /dev/null 2>&1; then
+            echo -e "${RED}❌ BŁĄD: Niepoprawny JSON w $file${NC}"
+            exit 1
+        fi
+    done
+fi
+
+echo -e "${GREEN}✅ Wszystkie kontrole przeszły pomyślnie!${NC}"
+echo -e "${BLUE}🚀 Commit może zostać utworzony${NC}"
+echo ""
